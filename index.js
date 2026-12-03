@@ -1,5 +1,15 @@
 require("dotenv").config();
 
+// Render Web Service health-check server
+const http = require("node:http");
+const webServer = http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Discord DM Relay is running.\\n");
+});
+webServer.listen(process.env.PORT || 3000, "0.0.0.0", () => {
+  console.log(`WEB SERVER LISTENING ON PORT ${process.env.PORT || 3000}`);
+});
+
 const {
   Client,
   GatewayIntentBits,
